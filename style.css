@@ -1,0 +1,664 @@
+/* ===== Colours & basics ===== */
+:root {
+  --white: #ffffff;
+  --blue-pale: #e9f5fc;
+  --blue: #bfe3f7;
+  --green: #0b7a4b;
+  --green-dark: #075c38;
+  --green-pale: #dff4e9;
+  --ink: #12383a;
+  --ink-soft: #436266;
+  --line: #cfe2ea;
+  --field-line: #6f8d94;
+  --error: #b3261e;
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Makes sure "hidden" always wins over display rules below */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 1.6rem + 3.2vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 1.4rem + 1.3vw, 2.3rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--green);
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Focused by script or the skip link, not by tabbing */
+main:focus,
+.thanks:focus {
+  outline: none;
+}
+
+.container {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+.narrow {
+  max-width: 680px;
+}
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.section-blue {
+  background: var(--blue-pale);
+}
+
+.lead {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+  color: var(--ink-soft);
+  max-width: 36rem;
+  margin-top: 1rem;
+}
+
+.icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--green-pale);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  border-radius: 0 0 12px 12px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--green);
+}
+
+.btn-light:hover {
+  color: var(--white);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ===== Header & menu ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 36px;
+  height: 36px;
+}
+
+.logo-rest {
+  color: var(--green);
+}
+
+/* Phones: the menu sits under the logo and is opened by the button */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.js .nav-toggle {
+  display: flex;
+}
+
+.nav-toggle-icon {
+  width: 18px;
+  height: 12px;
+  border-block: 2.5px solid currentColor;
+  transition: height 0.2s;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  height: 5px;
+}
+
+.site-nav {
+  width: 100%;
+  padding-top: 0.75rem;
+}
+
+.js .site-nav:not(.open) {
+  display: none;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 1rem;
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--blue-pale);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--green-pale);
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 400px) {
+  /* Stack the name so the logo and menu button fit side by side */
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .logo-rest {
+    display: block;
+  }
+}
+
+@media (min-width: 720px) {
+  .js .nav-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .js .site-nav:not(.open) {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .site-nav a {
+    min-height: 44px;
+  }
+}
+
+/* ===== Home ===== */
+.hero {
+  background: var(--blue-pale);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero .btn {
+  margin-top: 1.75rem;
+  font-size: 1.15rem;
+  padding: 0.9rem 2.1rem;
+}
+
+.hero-art {
+  width: 100%;
+  height: auto;
+}
+
+.reasons {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: 2.25rem;
+}
+
+.reasons li {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.reasons p {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.reviews {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.reviews li {
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.reviews figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.reviews figcaption {
+  margin-top: auto;
+  color: var(--ink-soft);
+}
+
+.reviews strong {
+  display: block;
+  color: var(--ink);
+}
+
+.stars svg {
+  width: 110px;
+  fill: var(--green);
+}
+
+.cta {
+  text-align: center;
+}
+
+.cta p {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 720px) {
+  .reasons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1.05fr;
+  }
+
+  .reviews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Services ===== */
+.page-head {
+  background: var(--blue-pale);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* The closing strip below brings its own space */
+.section:has(.services) {
+  padding-bottom: 0;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.service-card h2 {
+  font-size: 1.4rem;
+  margin-top: 0.4rem;
+}
+
+.service-card p {
+  color: var(--ink-soft);
+}
+
+.service-card .price {
+  margin-top: auto;
+}
+
+.price strong {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 620px) {
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Quote form ===== */
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Grid children may shrink, so the iPhone date box can't overflow */
+.field {
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--field-line);
+  border-radius: 12px;
+  background-color: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px or more stops iPhones zooming in */
+  scroll-margin-top: 120px; /* keeps the label clear of the sticky header */
+}
+
+.field input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2312383a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 16px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--green);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error,
+.form-error {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.field-error {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.field-error:empty,
+.form-error:empty {
+  display: none;
+}
+
+.hint {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.trap {
+  display: none;
+}
+
+.form-error {
+  margin-top: 1.25rem;
+}
+
+#quote-form .btn {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+  border-radius: var(--radius);
+  background: var(--green-pale);
+  text-align: center;
+}
+
+.thanks .icon {
+  background: var(--white);
+}
+
+@media (min-width: 620px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+
+  #quote-form .btn {
+    width: auto;
+  }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding-block: 3rem 1.5rem;
+  background: var(--ink);
+  color: #d6e8ee;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.footer-name {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.site-footer h2 {
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: var(--white);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
+.site-footer a:hover {
+  color: var(--white);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+.copyright {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #355a5d;
+  font-size: 0.95rem;
+}
+
+/* Phones: the footer is one column, so center it */
+@media (max-width: 619.98px) {
+  .site-footer {
+    text-align: center;
+  }
+}
+
+@media (min-width: 620px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

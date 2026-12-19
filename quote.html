@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get a free quote | Fresh Start Cleaning Co.</title>
+  <meta name="description" content="Ask for a free cleaning quote in Toronto. Tell us the service, home size and date that suit you.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230b7a4b' d='M20 2C20 2 6 17 6 26a14 12 0 0 0 28 0C34 17 20 2 20 2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lets the CSS collapse the phone menu only when JavaScript is available to open it -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#0b7a4b" d="M20 2C20 2 6 17 6 26a14 12 0 0 0 28 0C34 17 20 2 20 2z"/><path fill="#fff" d="M20 15l2.4 6.6L29 24l-6.6 2.4L20 33l-2.4-6.6L11 24l6.6-2.4z"/></svg>
+        <span>Fresh Start <span class="logo-rest">Cleaning Co.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="quote.html" aria-current="page">Get a quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div class="container narrow">
+        <h1>Get a free quote</h1>
+        <p class="lead">Tell us a little about your place and we'll reply with a price.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <form id="quote-form" action="https://formspree.io/f/mljnwapj" method="POST">
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error">
+              <p class="field-error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required aria-describedby="service-error">
+                <option value="">Choose one</option>
+                <option value="Standard clean" data-service="standard">Standard clean</option>
+                <option value="Deep clean" data-service="deep">Deep clean</option>
+                <option value="Move in/out" data-service="move">Move in/out</option>
+                <option value="Office" data-service="office">Office</option>
+                <option value="Carpet" data-service="carpet">Carpet</option>
+                <option value="Window" data-service="window">Window</option>
+              </select>
+              <p class="field-error" id="service-error"></p>
+            </div>
+            <div class="field">
+              <label for="home-size">Home size</label>
+              <select id="home-size" name="home_size" required aria-describedby="home-size-error">
+                <option value="">Choose one</option>
+                <option>Studio</option>
+                <option>1 bedroom</option>
+                <option>2 bedrooms</option>
+                <option>3 bedrooms</option>
+                <option>4 bedrooms</option>
+                <option>5+ bedrooms</option>
+                <option>Not applicable (office)</option>
+              </select>
+              <p class="field-error" id="home-size-error"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="date">Preferred date</label>
+              <input type="date" id="date" name="preferred_date" required aria-describedby="date-error">
+              <p class="field-error" id="date-error"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="notes">Notes <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+              <p class="hint" id="notes-hint">Pets, parking, or anything you'd like us to focus on.</p>
+            </div>
+          </div>
+          <!-- Spam trap: people never see this, bots fill it in -->
+          <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn">Send my request</button>
+        </form>
+
+        <div class="thanks" id="thanks" tabindex="-1" hidden>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="#0b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM15 25l6 6 12-13"/></svg>
+          <h2>Thank you!</h2>
+          <p>We've got your request and will be in touch soon with your quote.</p>
+          <button type="button" class="btn btn-light" id="send-another">Send another request</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">Fresh Start Cleaning Co.</p>
+        <p>Home and office cleaning across Toronto.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+14165550142">(416) 555-0142</a></li>
+          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="quote.html">Get a quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="container copyright">&copy; <span id="year">2026</span> Fresh Start Cleaning Co.</p>
+  </footer>
+</body>
+</html>
